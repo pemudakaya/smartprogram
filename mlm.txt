@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Anggota MLM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" xintegrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div class="flex min-h-screen">
+        <!-- Tombol Buka/Tutup Sidebar untuk Mobile -->
+        <button id="menu-toggle" class="md:hidden fixed top-4 left-4 z-50 p-2 bg-gray-800 rounded-md">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar fixed md:relative w-64 bg-gray-800/50 backdrop-blur-lg border-r border-gray-700/50 h-full z-40">
+            <div class="p-6 text-center">
+                <h1 class="text-2xl font-bold text-purple-400">QuantumProfit</h1>
+                <p class="text-xs text-gray-400">Investasi Cerdas Anda</p>
+            </div>
+            <nav class="mt-8">
+                <a href="#dashboard" class="nav-link active-link flex items-center py-3 px-6 text-gray-300 hover:bg-purple-700/50 hover:text-white">
+                    <i class="fas fa-tachometer-alt w-6 mr-3"></i>
+                    <span>Dasbor</span>
+                </a>
+                <a href="#deposit" class="nav-link flex items-center py-3 px-6 text-gray-300 hover:bg-purple-700/50 hover:text-white">
+                    <i class="fas fa-wallet w-6 mr-3"></i>
+                    <span>Deposit</span>
+                </a>
+                <a href="#withdrawal" class="nav-link flex items-center py-3 px-6 text-gray-300 hover:bg-purple-700/50 hover:text-white">
+                    <i class="fas fa-hand-holding-usd w-6 mr-3"></i>
+                    <span>Penarikan</span>
+                </a>
+                <a href="#profile" class="nav-link flex items-center py-3 px-6 text-gray-300 hover:bg-purple-700/50 hover:text-white">
+                    <i class="fas fa-user-circle w-6 mr-3"></i>
+                    <span>Profil</span>
+                </a>
+                <!-- Tombol Chat Admin di Sidebar -->
+                <a href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20butuh%20bantuan" target="_blank" class="flex items-center py-3 px-6 text-gray-300 hover:bg-purple-700/50 hover:text-white">
+                    <i class="fab fa-whatsapp w-6 mr-3"></i>
+                    <span>Chat Admin</span>
+                </a>
+                <a href="#logout" class="nav-link flex items-center py-3 px-6 text-gray-300 hover:bg-purple-700/50 hover:text-white mt-8">
+                    <i class="fas fa-sign-out-alt w-6 mr-3"></i>
+                    <span>Keluar</span>
+                </a>
+            </nav>
+            <div class="absolute bottom-4 px-6 text-center text-gray-500 text-xs">
+                <p>&copy; 2024 QuantumProfit. All rights reserved.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 md:p-8 bg-gradient-to-br from-gray-900 to-black">
+            
+            <!-- Header -->
+            <header class="flex justify-between items-center mb-8">
+                <h2 id="page-title" class="text-3xl font-bold">Dasbor</h2>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-400">Selamat datang, User123</span>
+                    <img src="https://placehold.co/40x40/7c3aed/ffffff?text=U" alt="Avatar Pengguna" class="rounded-full">
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div id="content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="glassmorphism rounded-xl p-6">
+                            <h3 class="text-gray-400 text-sm">Total Saldo</h3>
+                            <p class="text-3xl font-bold text-green-400 mt-2">$1,550.75</p>
+                            <p class="text-xs text-gray-500 mt-1">+3% hari ini</p>
+                        </div>
+                        <div class="glassmorphism rounded-xl p-6">
+                            <h3 class="text-gray-400 text-sm">Total Deposit</h3>
+                            <p class="text-3xl font-bold mt-2">$1,000.00</p>
+                            <p class="text-xs text-gray-500 mt-1">Paket Premium</p>
+                        </div>
+                        <div class="glassmorphism rounded-xl p-6">
+                            <h3 class="text-gray-400 text-sm">Bonus Sponsor</h3>
+                            <p class="text-3xl font-bold mt-2">$150.00</p>
+                             <p class="text-xs text-gray-500 mt-1">dari 5 referral</p>
+                        </div>
+                        <div class="glassmorphism rounded-xl p-6">
+                            <h3 class="text-gray-400 text-sm">Total Penarikan</h3>
+                            <p class="text-3xl font-bold mt-2">$200.00</p>
+                             <p class="text-xs text-gray-500 mt-1">2 transaksi berhasil</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Contract & Referral -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="glassmorphism rounded-xl p-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="font-semibold text-lg">Status Kontrak Harian</h3>
+                                    <span class="bg-purple-500/50 text-purple-300 text-xs font-medium px-2.5 py-0.5 rounded-full">Paket Premium</span>
+                                </div>
+                                <p class="text-sm text-gray-300 mb-2">Anda mendapatkan penghasilan 3% setiap hari selama 100 hari.</p>
+                                <div class="w-full bg-gray-700 rounded-full h-2.5 mb-2">
+                                    <div class="bg-purple-500 h-2.5 rounded-full" style="width: 45%"></div>
+                                </div>
+                                <div class="flex justify-between text-sm text-gray-400">
+                                    <span>Hari ke-45 dari 100</span>
+                                    <span>Sisa 55 hari</span>
+                                </div>
+                            </div>
+                             <div class="glassmorphism rounded-xl p-6">
+                                <h3 class="font-semibold text-lg mb-4">Link Referral Anda</h3>
+                                <p class="text-sm text-gray-300 mb-4">Bagikan link ini dan dapatkan bonus sponsor 10% dari setiap deposit referral Anda.</p>
+                                <div class="flex items-center bg-gray-900/50 border border-gray-700 rounded-lg p-2">
+                                    <input id="referral-link" type="text" class="bg-transparent w-full text-gray-300 focus:outline-none" value="https://quantumprofit.com/register?ref=User123" readonly>
+                                    <button id="copy-btn" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-md ml-2 transition duration-300">
+                                        <i class="fas fa-copy"></i> <span id="copy-text">Salin</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recent Transactions -->
+                        <div class="glassmorphism rounded-xl p-6">
+                            <h3 class="font-semibold text-lg mb-4">Aktivitas Terakhir</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-center">
+                                    <div class="bg-green-500/20 text-green-400 rounded-full p-2 mr-4">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Deposit Awal</p>
+                                        <p class="text-sm text-gray-400">45 hari yang lalu</p>
+                                    </div>
+                                    <p class="ml-auto font-bold text-green-400">+$1,000.00</p>
+                                </li>
+                                <li class="flex items-center">
+                                    <div class="bg-yellow-500/20 text-yellow-400 rounded-full p-2 mr-4">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Bonus Sponsor</p>
+                                        <p class="text-sm text-gray-400">12 hari yang lalu</p>
+                                    </div>
+                                    <p class="ml-auto font-bold text-yellow-400">+$50.00</p>
+                                </li>
+                                <li class="flex items-center">
+                                    <div class="bg-red-500/20 text-red-400 rounded-full p-2 mr-4">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Penarikan</p>
+                                        <p class="text-sm text-gray-400">5 hari yang lalu</p>
+                                    </div>
+                                    <p class="ml-auto font-bold text-red-400">-$200.00</p>
+                                </li>
+                                <li class="flex items-center">
+                                    <div class="bg-blue-500/20 text-blue-400 rounded-full p-2 mr-4">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Profit Harian</p>
+                                        <p class="text-sm text-gray-400">Hari ini</p>
+                                    </div>
+                                    <p class="ml-auto font-bold text-blue-400">+$45.75</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Deposit Section -->
+                <section id="deposit-section" class="hidden">
+                    <div class="glassmorphism rounded-xl p-8 max-w-3xl mx-auto">
+                        <h3 class="font-bold text-2xl mb-2 text-center">Pilih Paket Investasi Anda</h3>
+                        <p class="text-center text-gray-300 mb-8">Dapatkan juga bonus deposit 10% untuk setiap paket yang Anda pilih.</p>
+
+                        <!-- Investment Plans -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <!-- Standard Plan -->
+                            <div class="bg-gray-800/50 border border-gray-700 rounded-xl p-6 text-center">
+                                <h4 class="text-xl font-bold text-cyan-400">Paket Standard</h4>
+                                <p class="text-sm text-gray-400 mb-4">Deposit di bawah $500</p>
+                                <p class="text-3xl font-bold mb-2">2% <span class="text-lg font-normal">/ hari</span></p>
+                                <p class="text-gray-300">Kontrak 120 Hari</p>
+                            </div>
+                            <!-- Premium Plan -->
+                            <div class="bg-purple-900/30 border border-purple-500 rounded-xl p-6 text-center ring-2 ring-purple-500/50">
+                                <h4 class="text-xl font-bold text-purple-400">Paket Premium</h4>
+                                <p class="text-sm text-gray-400 mb-4">Deposit $500 ke atas</p>
+                                <p class="text-3xl font-bold mb-2">3% <span class="text-lg font-normal">/ hari</span></p>
+                                <p class="text-gray-300">Kontrak 100 Hari</p>
+                            </div>
+                        </div>
+
+                        <!-- Deposit Form -->
+                        <div class="mb-6">
+                            <label for="deposit-amount" class="block text-sm font-medium text-gray-400 mb-2">Jumlah Deposit (USD)</label>
+                            <input type="number" id="deposit-amount" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-center text-xl focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Masukkan jumlah">
+                        </div>
+                        
+                        <!-- Dynamic Summary -->
+                        <div id="plan-summary" class="bg-gray-800/50 p-4 rounded-lg text-center mb-6 min-h-[110px] flex flex-col justify-center">
+                             <p class="text-gray-400">Masukkan jumlah deposit untuk melihat detail paket.</p>
+                        </div>
+                        
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                           Lanjutkan
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Withdrawal Section -->
+                <section id="withdrawal-section" class="hidden">
+                     <div class="glassmorphism rounded-xl p-8 max-w-2xl mx-auto">
+                        <h3 class="font-bold text-2xl mb-6 text-center">Formulir Penarikan</h3>
+                        <div class="bg-blue-900/30 border border-blue-500 text-blue-300 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                          <strong class="font-bold">Info: </strong>
+                          <span class="block sm:inline">Penarikan diproses dalam 1x24 jam. Biaya admin 5%.</span>
+                        </div>
+                        <div class="mb-6">
+                            <label for="withdrawal-amount" class="block text-sm font-medium text-gray-400 mb-2">Jumlah Penarikan (USD)</label>
+                            <input type="number" id="withdrawal-amount" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Saldo tersedia: $1,550.75">
+                        </div>
+                        <div class="mb-6">
+                            <label for="wallet-address" class="block text-sm font-medium text-gray-400 mb-2">Alamat Wallet (USDT TRC-20)</label>
+                            <input type="text" id="wallet-address" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Masukkan alamat wallet Anda">
+                        </div>
+                        <div class="bg-gray-800/50 p-4 rounded-lg mb-6">
+                            <div class="flex justify-between text-gray-400">
+                                <span>Biaya Admin (5%):</span>
+                                <span id="admin-fee">$0.00</span>
+                            </div>
+                            <div class="flex justify-between text-white font-bold mt-2 text-lg">
+                                <span>Total Diterima:</span>
+                                <span id="total-received" class="text-green-400">$0.00</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                           Kirim Permintaan Penarikan
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tombol Chat WhatsApp Melayang -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20butuh%20bantuan" target="_blank" class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform transform hover:scale-110 z-50">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = {
+                'dashboard': document.getElementById('dashboard-section'),
+                'deposit': document.getElementById('deposit-section'),
+                'withdrawal': document.getElementById('withdrawal-section'),
+            };
+            const pageTitle = document.getElementById('page-title');
+            const menuToggle = document.getElementById('menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+
+            function showSection(targetId) {
+                Object.values(sections).forEach(section => {
+                    if (section) section.classList.add('hidden');
+                });
+                if (sections[targetId]) {
+                    sections[targetId].classList.remove('hidden');
+                    pageTitle.textContent = targetId.charAt(0).toUpperCase() + targetId.slice(1);
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href').substring(1);
+                    if (sections[targetId]) {
+                        e.preventDefault();
+                        navLinks.forEach(l => l.classList.remove('active-link', 'bg-purple-700/50'));
+                        this.classList.add('active-link', 'bg-purple-700/50');
+                        showSection(targetId);
+                        if (window.innerWidth < 768) {
+                            sidebar.classList.remove('active');
+                        }
+                    }
+                });
+            });
+
+            showSection('dashboard');
+            document.querySelector('a[href="#dashboard"]').classList.add('active-link', 'bg-purple-700/50');
+
+            menuToggle.addEventListener('click', () => sidebar.classList.toggle('active'));
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth < 768 && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+                    sidebar.classList.remove('active');
+                }
+            });
+
+            const copyBtn = document.getElementById('copy-btn');
+            const referralLinkInput = document.getElementById('referral-link');
+            const copyText = document.getElementById('copy-text');
+            copyBtn.addEventListener('click', () => {
+                referralLinkInput.select();
+                referralLinkInput.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    copyText.textContent = 'Disalin!';
+                    copyBtn.classList.replace('bg-purple-600', 'bg-green-500');
+                    copyBtn.classList.replace('hover:bg-purple-700', 'bg-green-500');
+                    setTimeout(() => {
+                        copyText.textContent = 'Salin';
+                        copyBtn.classList.replace('bg-green-500', 'bg-purple-600');
+                        copyBtn.classList.replace('bg-green-500', 'hover:bg-purple-700');
+                    }, 2000);
+                } catch (err) {
+                    console.error('Gagal menyalin teks: ', err);
+                }
+            });
+
+            // --- LOGIKA BARU UNTUK DEPOSIT ---
+            const depositAmountInput = document.getElementById('deposit-amount');
+            const planSummary = document.getElementById('plan-summary');
+            
+            depositAmountInput.addEventListener('input', function() {
+                const amount = parseFloat(this.value) || 0;
+                const bonus = amount * 0.10;
+                let summaryHTML = '';
+
+                if (amount <= 0) {
+                    summaryHTML = `<p class="text-gray-400">Masukkan jumlah deposit untuk melihat detail paket.</p>`;
+                } else if (amount < 500) {
+                    // Standard Plan
+                    summaryHTML = `
+                        <p class="font-bold text-lg text-cyan-400">Paket Standard</p>
+                        <p class="text-gray-300">Profit <span class="font-semibold">2%</span> per hari, Kontrak <span class="font-semibold">120</span> hari</p>
+                        <p class="text-gray-400 mt-2">Bonus Deposit (10%): <span class="font-bold text-green-400">$${bonus.toFixed(2)}</span></p>
+                    `;
+                } else {
+                    // Premium Plan
+                    summaryHTML = `
+                        <p class="font-bold text-lg text-purple-400">Paket Premium</p>
+                        <p class="text-gray-300">Profit <span class="font-semibold">3%</span> per hari, Kontrak <span class="font-semibold">100</span> hari</p>
+                        <p class="text-gray-400 mt-2">Bonus Deposit (10%): <span class="font-bold text-green-400">$${bonus.toFixed(2)}</span></p>
+                    `;
+                }
+                planSummary.innerHTML = summaryHTML;
+            });
+
+            const withdrawalAmountInput = document.getElementById('withdrawal-amount');
+            const adminFeeDisplay = document.getElementById('admin-fee');
+            const totalReceivedDisplay = document.getElementById('total-received');
+            withdrawalAmountInput.addEventListener('input', function() {
+                const amount = parseFloat(this.value) || 0;
+                const fee = amount * 0.05;
+                const received = amount - fee;
+                adminFeeDisplay.textContent = `-$${fee.toFixed(2)}`;
+                totalReceivedDisplay.textContent = `$${received.toFixed(2)}`;
+            });
+        });
+    </script>
+</body>
+</html>
